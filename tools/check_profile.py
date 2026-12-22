@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Structural checks for the jerungpyro profile README, banner and workflow.
+"""Structural checks for the jerungpyro profile README, its SVG assets and workflow.
 
 Offline by default. Pass --links to also HTTP-check every URL in README.md.
 Stdlib only, so it runs anywhere Python 3 does.
@@ -12,7 +12,8 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SVG = "{http://www.w3.org/2000/svg}"
 
-PALETTE = ["#0B1D2A", "#123047", "#1E5F74", "#A8DADC", "#FF6B35", "#FFD166"]
+sys.path.insert(0, str(ROOT / "tools"))
+from build_assets import PALETTE  # noqa: E402  one palette, defined where the SVGs are built
 
 BANNED_FRAMING = ["student", "final-year", "netcentric", "coursework", "academic"]
 BANNED_REPOS = ["OOP-ASSIGNMENTS", "CPP-ASSIGNMENTS", "ICPROM-25", "tictactoe"]
@@ -38,69 +39,54 @@ def fail(msg):
     failures.append(msg)
 
 
-def check_banner():
-    path = ROOT / "assets" / "banner.svg"
-    if not path.exists():
-        return fail("assets/banner.svg is missing")
-    raw = path.read_text(encoding="utf-8")
-    try:
-        root = ET.fromstring(raw)
-    except ET.ParseError as exc:
-        return fail(f"assets/banner.svg is not well-formed XML: {exc}")
+def check_assets():
+    """Every SVG in assets/: self-contained, on palette, titled, motion that can be turned off."""
+    svgs = sorted((ROOT / "assets").glob("*.svg"))
+    names = {p.name for p in svgs}
+    for needed in ("hero.svg", "stack.svg"):
+        if needed not in names:
+            fail(f"assets/{needed} is missing; run tools/build_assets.py")
 
-    if root.tag != f"{SVG}svg":
-        fail("assets/banner.svg root element is not <svg>")
-    if root.get("viewBox") != "0 0 1200 300":
-        fail(f'banner viewBox is {root.get("viewBox")!r}, expected "0 0 1200 300"')
-    if root.get("width") != "100%":
-        fail('banner must set width="100%" so it scales to the column')
+    for path in svgs:
+        name = f"assets/{path.name}"
+        raw = path.read_text(encoding="utf-8")
+        try:
+            root = ET.fromstring(raw)
+        except ET.ParseError as exc:
+            fail(f"{name} is not well-formed XML: {exc}")
+            continue
+        if root.tag != f"{SVG}svg":
+            fail(f"{name} root element is not <svg>")
 
-    # Self-contained: no scripts, no external references, no CSS blocks.
-    if list(root.iter(f"{SVG}script")):
-        fail("banner contains <script>; GitHub strips it and it is not needed")
-    if list(root.iter(f"{SVG}style")):
-        fail("banner contains <style>; use presentation attributes instead")
-    if list(root.iter(f"{SVG}image")):
-        fail("banner embeds <image>; the banner must be pure vector")
-    stripped = raw.replace("http://www.w3.org/2000/svg", "").replace(
-        "http://www.w3.org/1999/xlink", ""
-    )
-    if "http://" in stripped or "https://" in stripped:
-        fail("banner references an external URL; it must be self-contained")
+        # GitHub's image proxy drops scripts and outside references; the SVG must stand alone.
+        if list(root.iter(f"{SVG}script")):
+            fail(f"{name} contains <script>")
+        if list(root.iter(f"{SVG}image")):
+            fail(f"{name} embeds <image>; the assets must be pure vector")
+        if list(root.iter(f"{SVG}foreignObject")):
+            fail(f"{name} uses <foreignObject>")
+        stripped = raw.replace("http://www.w3.org/2000/svg", "")
+        if "http://" in stripped or "https://" in stripped or "@import" in raw:
+            fail(f"{name} references something outside itself")
 
-    # Accessibility + identity.
-    titles = [t.text or "" for t in root.iter(f"{SVG}title")]
-    if not any("JERUNGPYRO" in t for t in titles):
-        fail("banner <title> must name the JERUNGPYRO wordmark")
-    if not list(root.iter(f"{SVG}desc")):
-        fail("banner is missing a <desc>")
+        if not [t for t in root.iter(f"{SVG}title") if (t.text or "").strip()]:
+            fail(f"{name} has no <title>")
 
-    texts = "".join((t.text or "") for t in root.iter(f"{SVG}text"))
-    if "JERUNGPYRO" not in texts:
-        fail("banner is missing the JERUNGPYRO wordmark text")
-    if "Software Engineer" not in texts:
-        fail("banner is missing the 'Software Engineer' role line")
+        if "@keyframes" in raw and "prefers-reduced-motion: reduce" not in raw:
+            fail(f"{name} animates but has no prefers-reduced-motion block")
 
-    # Motion: three staggered wave drifts plus the shark drift.
-    xforms = list(root.iter(f"{SVG}animateTransform"))
-    if len(xforms) < 4:
-        fail(f"banner has {len(xforms)} animateTransform elements, expected >= 4")
-    durs = {x.get("dur") for x in xforms}
-    for expected in ("8s", "11s", "14s"):
-        if expected not in durs:
-            fail(
-                f"banner is missing the {expected} wave drift "
-                f"(durations found: {sorted(d for d in durs if d)})"
-            )
+        used = set(m.upper() for m in re.findall(r"#[0-9A-Fa-f]{6}\b", raw))
+        stray = used - set(PALETTE)
+        if stray:
+            fail(f"{name} uses off-palette colours: {sorted(stray)}")
 
-    # Palette discipline.
-    used = set(m.upper() for m in re.findall(r"#[0-9A-Fa-f]{6}", raw))
-    stray = used - set(PALETTE)
-    if stray:
-        fail(f"banner uses off-palette colours: {sorted(stray)}")
-    for token in ("#0B1D2A", "#A8DADC", "#FF6B35"):
-        if token not in used:
-            fail(f"banner never uses {token}")
+    hero = ROOT / "assets" / "hero.svg"
+    if hero.exists():
+        raw = hero.read_text(encoding="utf-8")
+        if "jerung" not in raw or "pyro" not in raw:
+            fail("hero.svg is missing the jerungpyro name")
+        if "@keyframes" not in raw:
+            fail("hero.svg no longer animates")
 
 
 def check_readme():
@@ -120,16 +106,20 @@ def check_readme():
         if link not in raw:
             fail(f"README.md is missing required link: {link}")
 
-    if 'src="assets/banner.svg"' not in raw:
-        fail("README.md does not reference assets/banner.svg")
+    for asset in ("hero.svg", "stack.svg", "link-linkedin.svg", "link-instagram.svg", "link-email.svg"):
+        if f'src="assets/{asset}"' not in raw:
+            fail(f"README.md does not show assets/{asset}")
+    for ref in re.findall(r'src="(assets/[^"]+)"', raw):
+        if not (ROOT / ref).exists():
+            fail(f"README.md shows {ref}, which does not exist")
     if "/jerungpyro/jerungpyro/output/snake.svg" not in raw:
         fail("README.md does not reference the snake output from the output branch")
     if "<details>" not in raw or "Deeper waters" not in raw:
         fail("README.md is missing the collapsed 'Deeper waters' section")
-    if "SURFACING NOW" not in raw:
-        fail("README.md is missing the 'SURFACING NOW' featured section")
-    if "Software Engineer" not in raw:
-        fail("README.md is missing the 'Software Engineer' role line")
+    if "Surfacing now" not in raw:
+        fail("README.md is missing the 'Surfacing now' featured section")
+    if "software engineer" not in low:
+        fail("README.md is missing the software engineer role line")
 
     # Every <img> needs meaningful alt text.
     for tag in re.findall(r"<img\b[^>]*>", raw):
@@ -160,7 +150,7 @@ def check_workflow():
         ("workflow_dispatch", "must be manually runnable"),
         ("schedule", "must run on a cron schedule"),
         ("contents: write", "needs write permission to push the output branch"),
-        ("color_snake=%23FF6B35", "snake must be ember-coloured"),
+        ("color_snake=%23FF5A1F", "snake must be ember-coloured"),
     ]:
         if needle not in raw:
             fail(f"snake.yml {why} (missing {needle!r})")
@@ -200,7 +190,7 @@ def check_links():
 
 
 def main():
-    check_banner()
+    check_assets()
     check_readme()
     check_workflow()
     if "--links" in sys.argv:
