@@ -34,7 +34,7 @@ default branch. It must stay public and keep this exact name. The design is in
   reduce` block that stops it. An element's resting style is its finished state,
   so a still render is a complete picture. Animate only transform and opacity.
 - Colours come from `PALETTE` in `tools/build_assets.py`. Panels and buttons use
-  a 12 px radius, tags are full pills.
+  an 8 px radius, tags are full pills.
 - Full-width images are drawn at `WIDTH` (840, GitHub's profile column), so a
   font-size is what shows on screen. Match GitHub's own text (13-17 px); drawn
   larger and scaled down, everything looked oversized next to the page around it.

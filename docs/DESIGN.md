@@ -27,7 +27,7 @@ name.
 | ember | `#FF5A1F` | the only accent: "pyro", the sweep, the lock, the arrows |
 
 Each image carries its own dark background, so the page reads the same under
-GitHub's light and dark themes. Radius: 12 px for panels and buttons, full pill for
+GitHub's light and dark themes. Radius: 8 px for panels and buttons, full pill for
 tags. Type: the system sans for display and body, a mono stack for tags.
 
 ## Page, top to bottom
