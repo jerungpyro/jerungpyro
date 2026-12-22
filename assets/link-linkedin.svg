@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="133" height="36" viewBox="0 0 133 36" role="img" aria-label="LinkedIn">
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="28" viewBox="0 0 107 28" role="img" aria-label="LinkedIn">
   <title>LinkedIn</title>
-  <rect width="133" height="36" rx="12" fill="#15171A"/>
-  <rect x=".5" y=".5" width="132" height="35" rx="11.5" fill="none" stroke="#2A2D31"/>
-  <g transform="translate(14 9) scale(0.750)" fill="none" stroke="#ECEAE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></g>
-  <text x="41" y="23.0" fill="#ECEAE5" font-size="14" font-weight="600" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-        textLength="56" lengthAdjust="spacing">LinkedIn</text>
-  <g transform="translate(107 12) scale(0.500)" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></g>
+  <rect width="107" height="28" rx="8" fill="#15171A"/>
+  <rect x=".5" y=".5" width="106" height="27" rx="7.5" fill="none" stroke="#2A2D31"/>
+  <g transform="translate(10 7) scale(0.583)" fill="none" stroke="#ECEAE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/></g>
+  <text x="31" y="18.2" fill="#ECEAE5" font-size="12" font-weight="600" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
+        textLength="48" lengthAdjust="spacing">LinkedIn</text>
+  <g transform="translate(87 9) scale(0.417)" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></g>
 </svg>
