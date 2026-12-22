@@ -35,8 +35,10 @@ default branch. It must stay public and keep this exact name. The design is in
   so a still render is a complete picture. Animate only transform and opacity.
 - Colours come from `PALETTE` in `tools/build_assets.py`. Panels and buttons use
   a 12 px radius, tags are full pills.
-- Text in an SVG does not wrap or scale on its own: keep sizes large enough to
-  read when a phone shrinks the image, and lock mono text with `textLength`.
+- Full-width images are drawn at `WIDTH` (840, GitHub's profile column), so a
+  font-size is what shows on screen. Match GitHub's own text (13-17 px); drawn
+  larger and scaled down, everything looked oversized next to the page around it.
+  Text in an SVG does not wrap: lock mono text with `textLength`.
 - Every image has real alt text; a project card's alt carries its description.
 - No em dashes in visible copy. The role line names no employer.
 - Commits use conventional prefixes. `main` is live: work on a branch and merge
