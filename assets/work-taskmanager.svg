@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 308" width="100%" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 218" width="100%" role="img" aria-labelledby="t d">
   <title id="t">Task Manager</title>
   <desc id="d">Full-stack task management: a Flutter app, a Laravel backend and a web dashboard, with priorities and due dates. Built with Flutter, Laravel, MySQL, REST.</desc>
-  <rect width="1200" height="308" rx="12" fill="#15171A"/>
-  <rect x=".5" y=".5" width="1199" height="307" rx="11.5" fill="none" stroke="#2A2D31"/>
-  <text x="56" y="84" fill="#ECEAE5" font-size="52" font-weight="700" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">Task Manager</text>
-  <g transform="translate(1112 44) scale(1.333)" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></g>
-  <g fill="#8B929B" font-size="32" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
-    <text x="56" y="140">Full-stack task management: a Flutter app, a Laravel backend</text>
-    <text x="56" y="184">and a web dashboard, with priorities and due dates.</text>
+  <rect width="1200" height="218" rx="12" fill="#15171A"/>
+  <rect x=".5" y=".5" width="1199" height="217" rx="11.5" fill="none" stroke="#2A2D31"/>
+  <text x="40" y="60" fill="#ECEAE5" font-size="34" font-weight="700" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">Task Manager</text>
+  <g transform="translate(1140 32) scale(0.917)" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></g>
+  <g fill="#8B929B" font-size="21" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <text x="40" y="100">Full-stack task management: a Flutter app, a Laravel backend and a web dashboard,</text>
+    <text x="40" y="130">with priorities and due dates.</text>
   </g>
   <g fill="#ECEAE5" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, monospace">
-    <rect x="56" y="222" width="120" height="46" rx="23.0" fill="#0E0F11" stroke="#2A2D31"/><text x="116.0" y="252.2" text-anchor="middle" font-size="20" textLength="84" lengthAdjust="spacing">Flutter</text><rect x="188" y="222" width="120" height="46" rx="23.0" fill="#0E0F11" stroke="#2A2D31"/><text x="248.0" y="252.2" text-anchor="middle" font-size="20" textLength="84" lengthAdjust="spacing">Laravel</text><rect x="320" y="222" width="96" height="46" rx="23.0" fill="#0E0F11" stroke="#2A2D31"/><text x="368.0" y="252.2" text-anchor="middle" font-size="20" textLength="60" lengthAdjust="spacing">MySQL</text><rect x="428" y="222" width="84" height="46" rx="23.0" fill="#0E0F11" stroke="#2A2D31"/><text x="470.0" y="252.2" text-anchor="middle" font-size="20" textLength="48" lengthAdjust="spacing">REST</text>
+    <rect x="40" y="154" width="91" height="32" rx="16.0" fill="#0E0F11" stroke="#2A2D31"/><text x="85.5" y="175.4" text-anchor="middle" font-size="15" textLength="63" lengthAdjust="spacing">Flutter</text><rect x="139" y="154" width="91" height="32" rx="16.0" fill="#0E0F11" stroke="#2A2D31"/><text x="184.5" y="175.4" text-anchor="middle" font-size="15" textLength="63" lengthAdjust="spacing">Laravel</text><rect x="238" y="154" width="73" height="32" rx="16.0" fill="#0E0F11" stroke="#2A2D31"/><text x="274.5" y="175.4" text-anchor="middle" font-size="15" textLength="45" lengthAdjust="spacing">MySQL</text><rect x="319" y="154" width="64" height="32" rx="16.0" fill="#0E0F11" stroke="#2A2D31"/><text x="351.0" y="175.4" text-anchor="middle" font-size="15" textLength="36" lengthAdjust="spacing">REST</text>
   </g>
 </svg>

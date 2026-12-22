@@ -1,9 +1,9 @@
 <img src="assets/hero.svg" alt="jerungpyro, software engineer. Mobile, backend, security. I ship things that people actually use." width="100%">
 
 <p>
-<a href="https://www.linkedin.com/in/badrulakasyah"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="48"></a>&nbsp;
-<a href="https://www.instagram.com/badrul_38"><img src="assets/link-instagram.svg" alt="Instagram" height="48"></a>&nbsp;
-<a href="mailto:bakasyah@gmail.com"><img src="assets/link-email.svg" alt="Email" height="48"></a>
+<a href="https://www.linkedin.com/in/badrulakasyah"><img src="assets/link-linkedin.svg" alt="LinkedIn" height="36"></a>&nbsp;
+<a href="https://www.instagram.com/badrul_38"><img src="assets/link-instagram.svg" alt="Instagram" height="36"></a>&nbsp;
+<a href="mailto:bakasyah@gmail.com"><img src="assets/link-email.svg" alt="Email" height="36"></a>
 </p>
 
 ### Surfacing now

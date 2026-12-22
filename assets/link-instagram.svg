@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48" role="img" aria-label="Instagram">
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="36" viewBox="0 0 140 36" role="img" aria-label="Instagram">
   <title>Instagram</title>
-  <rect width="180" height="48" rx="12" fill="#15171A"/>
-  <rect x=".5" y=".5" width="179" height="47" rx="11.5" fill="none" stroke="#2A2D31"/>
-  <g transform="translate(20 13) scale(0.917)" fill="none" stroke="#ECEAE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></g>
-  <text x="54" y="30.0" fill="#ECEAE5" font-size="17" font-weight="600" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
-        textLength="76" lengthAdjust="spacing">Instagram</text>
-  <g transform="translate(144 16) scale(0.667)" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></g>
+  <rect width="140" height="36" rx="12" fill="#15171A"/>
+  <rect x=".5" y=".5" width="139" height="35" rx="11.5" fill="none" stroke="#2A2D31"/>
+  <g transform="translate(14 9) scale(0.750)" fill="none" stroke="#ECEAE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10"/><path d="M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0 -7 0"/><path d="M17 7v.01"/></g>
+  <text x="41" y="23.0" fill="#ECEAE5" font-size="14" font-weight="600" font-family="'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
+        textLength="63" lengthAdjust="spacing">Instagram</text>
+  <g transform="translate(114 12) scale(0.500)" fill="none" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></g>
 </svg>

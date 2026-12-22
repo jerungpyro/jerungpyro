@@ -110,8 +110,8 @@ def polar(cx, cy, r, degrees):
 
 
 def hero():
-    w, h = 1200, 420
-    cx, cy, r = 930, 210, 160
+    w, h = 1200, 300
+    cx, cy, r = 980, 150, 108
     sweep_s = 6
 
     rings = "".join(
@@ -122,8 +122,8 @@ def hero():
     ticks = []
     for deg in range(0, 360, 5):
         long = deg % 30 == 0
-        x1, y1 = polar(cx, cy, r + 6, deg)
-        x2, y2 = polar(cx, cy, r + (16 if long else 11), deg)
+        x1, y1 = polar(cx, cy, r + 5, deg)
+        x2, y2 = polar(cx, cy, r + (12 if long else 8), deg)
         ticks.append(f'<path d="M {x1:.1f} {y1:.1f} L {x2:.1f} {y2:.1f}" stroke-opacity="{.7 if long else .35}"/>')
     ticks_svg = f'<g stroke="{STEEL}">{"".join(ticks)}</g>'
 
@@ -143,16 +143,16 @@ def hero():
     # Contacts light up as the sweep passes over them: the delay puts each
     # one's flash at the moment the leading edge reaches its bearing.
     contacts = []
-    for dist, bearing in ((118, 48), (64, 132), (138, 208), (96, 292), (148, 336)):
+    for dist, bearing in ((80, 48), (44, 132), (94, 208), (64, 292), (100, 336)):
         x, y = polar(cx, cy, dist, bearing)
         delay = bearing / 360 * sweep_s - sweep_s
-        contacts.append(f'<circle class="blip" style="animation-delay:{delay:.2f}s" cx="{x:.1f}" cy="{y:.1f}" r="4"/>')
+        contacts.append(f'<circle class="blip" style="animation-delay:{delay:.2f}s" cx="{x:.1f}" cy="{y:.1f}" r="3"/>')
     contacts_svg = f'<g fill="{CHALK}">{"".join(contacts)}</g>'
 
     # The tracked contact: a fin (jerung), held in a pulsing lock ring.
-    fx, fy = polar(cx, cy, 92, 236)
+    fx, fy = polar(cx, cy, 62, 236)
     fin = (f'<g class="drift">'
-           f'<circle class="lock" cx="{fx:.1f}" cy="{fy:.1f}" r="16" fill="none" stroke="{EMBER}" stroke-width="1.5"/>'
+           f'<circle class="lock" cx="{fx:.1f}" cy="{fy:.1f}" r="12" fill="none" stroke="{EMBER}" stroke-width="1.5"/>'
            f'<path d="M {fx - 11:.1f} {fy + 5:.1f} Q {fx - 1:.1f} {fy - 2:.1f} {fx + 3:.1f} {fy - 13:.1f} '
            f'Q {fx + 4:.1f} {fy - 1:.1f} {fx + 12:.1f} {fy + 5:.1f} Z" fill="{EMBER}"/>'
            f'<path d="M {fx - 18:.1f} {fy + 5.5:.1f} H {fx + 19:.1f}" stroke="{CHALK}" stroke-opacity=".55" '
@@ -182,9 +182,9 @@ def hero():
   <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{RADIUS - .5}" fill="none" stroke="{LINE}"/>
 
   <g font-family="{SANS}">
-    <text class="rise" x="72" y="204" font-size="112" font-weight="700" textLength="590" lengthAdjust="spacing"><tspan fill="{CHALK}">jerung</tspan><tspan fill="{EMBER}">pyro</tspan></text>
-    <text class="rise d1" x="76" y="282" font-size="28" fill="{STEEL}">Software engineer. Mobile, backend, security.</text>
-    <text class="rise d2" x="76" y="322" font-size="28" fill="{CHALK}">I ship things that people actually use.</text>
+    <text class="rise" x="64" y="148" font-size="78" font-weight="700" textLength="412" lengthAdjust="spacing"><tspan fill="{CHALK}">jerung</tspan><tspan fill="{EMBER}">pyro</tspan></text>
+    <text class="rise d1" x="67" y="196" font-size="21" fill="{STEEL}">Software engineer. Mobile, backend, security.</text>
+    <text class="rise d2" x="67" y="226" font-size="21" fill="{CHALK}">I ship things that people actually use.</text>
   </g>
 
   <g>
@@ -202,16 +202,16 @@ def hero():
 
 
 def link_button(key, label):
-    size, height = 17, 48
+    size, height = 14, 36
     text_w = round(len(label) * size * 0.5)
-    width = 20 + 22 + 12 + text_w + 14 + 16 + 20
+    width = 14 + 18 + 9 + text_w + 10 + 12 + 14
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{label}">
   <title>{label}</title>
   {panel(width, height)}
-  {icon(key, 20, 13, 22, CHALK)}
-  <text x="54" y="{height / 2 + 6}" fill="{CHALK}" font-size="{size}" font-weight="600" font-family="{SANS}"
+  {icon(key, 14, 9, 18, CHALK)}
+  <text x="41" y="{height / 2 + 5}" fill="{CHALK}" font-size="{size}" font-weight="600" font-family="{SANS}"
         textLength="{text_w}" lengthAdjust="spacing">{label}</text>
-  {icon("arrow", width - 36, 16, 16, EMBER)}
+  {icon("arrow", width - 26, 12, 12, EMBER)}
 </svg>
 '''
     write(f"link-{key}.svg", svg)
@@ -219,25 +219,25 @@ def link_button(key, label):
 
 def work_card(key, name, description, tags):
     w = 1200
-    desc_size, line_gap = 32, 44
-    lines = wrap(description, 62)
-    desc_top = 140
-    tags_y = desc_top + (len(lines) - 1) * line_gap + 38
-    h = tags_y + 46 + 40
+    desc_size, line_gap = 21, 30
+    lines = wrap(description, 84)
+    desc_top = 100
+    tags_y = desc_top + (len(lines) - 1) * line_gap + 24
+    h = tags_y + 32 + 32
     desc = "\n    ".join(
-        f'<text x="56" y="{desc_top + i * line_gap}">{escape(line)}</text>' for i, line in enumerate(lines)
+        f'<text x="40" y="{desc_top + i * line_gap}">{escape(line)}</text>' for i, line in enumerate(lines)
     )
-    pills, x = [], 56
+    pills, x = [], 40
     for tag in tags:
-        svg, width = pill(x, tags_y, tag, 20, 46)
+        svg, width = pill(x, tags_y, tag, 15, 32)
         pills.append(svg)
-        x += width + 12
+        x += width + 8
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-labelledby="t d">
   <title id="t">{escape(name)}</title>
   <desc id="d">{escape(description)} Built with {escape(", ".join(tags))}.</desc>
   {panel(w, h)}
-  <text x="56" y="84" fill="{CHALK}" font-size="52" font-weight="700" font-family="{SANS}">{escape(name)}</text>
-  {icon("arrow", w - 88, 44, 32, EMBER)}
+  <text x="40" y="60" fill="{CHALK}" font-size="34" font-weight="700" font-family="{SANS}">{escape(name)}</text>
+  {icon("arrow", w - 60, 32, 22, EMBER)}
   <g fill="{STEEL}" font-size="{desc_size}" font-family="{SANS}">
     {desc}
   </g>
@@ -251,14 +251,14 @@ def work_card(key, name, description, tags):
 
 def stack():
     w = 1200
-    size, chip_h, gap, row_gap = 24, 52, 12, 14
-    left, right = 56, w - 56
-    rows, y = [], 56
+    size, chip_h, gap, row_gap = 16, 34, 8, 8
+    left, right = 40, w - 40
+    rows, y = [], 40
     for label, items in STACK:
         # Label above its chips, so a long label never runs into them.
-        rows.append(f'<text x="{left}" y="{y + 26}" fill="{CHALK}" font-size="28" font-weight="600" '
+        rows.append(f'<text x="{left}" y="{y + 18}" fill="{CHALK}" font-size="19" font-weight="600" '
                     f'font-family="{SANS}">{escape(label)}</text>')
-        y += 48
+        y += 32
         x = left
         chips = []
         for item in items:
@@ -270,8 +270,8 @@ def stack():
             chips.append(svg)
             x += width + gap
         rows.append(f'<g fill="{STEEL}" font-family="{MONO}">{"".join(chips)}</g>')
-        y += chip_h + 40
-    h = y - 40 + 56
+        y += chip_h + 26
+    h = y - 26 + 40
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" role="img" aria-labelledby="t d">
   <title id="t">What I build with</title>
   <desc id="d">{escape(". ".join(f"{label}: {', '.join(items)}" for label, items in STACK))}.</desc>
